@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Challenge Builder Prompt · Flags to Futures</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><style>.prompt-shell{max-width:950px;margin:42px auto 80px;padding:0 22px}.prompt-panel{background:#152340;border:1px solid #405976;border-radius:18px;padding:28px}.prompt-shell h1{font-size:clamp(2rem,4vw,3.4rem)}.prompt-shell pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#071224;border:1px solid #405976;border-radius:12px;padding:20px;font:14px/1.65 Consolas,monospace;color:#f7faff;max-height:650px;overflow:auto}.prompt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.prompt-actions button,.prompt-actions a{background:#5ce0db;color:#08202a;border:0;border-radius:9px;padding:11px 17px;font-weight:700;text-decoration:none}.prompt-actions a{background:#f6c969}.prompt-shell p{color:#d6e1f1}</style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a href="index.html" class="brand"><img src="assets/favicon.svg" alt="Flags to Futures logo" width="48" height="48"><span><strong>Flags to <em>Futures</em></strong><small>NCyTE · Sandbox to Syllabus</small></span></a><nav aria-label="Page navigation"><a href="index.html">Workshop home</a> <a href="create-challenges.html">Create challenges</a> <a href="deployment-options.html">Deployment options</a></nav></div></header><main id="main" class="prompt-shell"><p class="eyebrow">FACULTY RESOURCE · COPY AND CUSTOMIZE</p><h1>AI prompt: Build a CTFd challenge</h1><p>Use this reusable prompt to draft an educational CTFd challenge for a Docker-hosted instance. Change the bracketed values to match your learners, topic, and desired difficulty.</p><div class="prompt-panel"><div class="prompt-actions"><button id="copy-prompt" type="button">Copy prompt</button><a href="resources/AI_PROMPT_CREATE_CTFD_CHALLENGE.md" download>Download prompt (.md)</a><span id="copy-status" role="status" aria-live="polite"></span></div><pre id="prompt-content">Act as an instructional designer and CTFd challenge author. Create a classroom-ready, beginner-friendly Capture the Flag (CTF) challenge that I can add to my existing, authorized CTFd instance running in Docker Compose on Ubuntu (or an equivalent Podman/Windows Linux-container setup).
+
+COURSE AND PARAMETERS
+- Course/discipline: [cybersecurity, IT, networking, Python, Rust, etc.]
+- Topic or skill: [specific concept]
+- Audience and prior knowledge: [e.g., first-semester community college learners]
+- Measurable learning outcome: [one action verb + assessable skill]
+- Difficulty: [beginner/intermediate]
+- Estimated solve time: [5–10 minutes]
+- Points: [100]
+- Challenge category: [category]
+- Challenge format: [file-based puzzle, code inspection, log analysis, etc.]
+- Allowed tools: [browser, text editor, Python; no scanning external services]
+- Flag format: flag{lowercase_words_with_underscores}
+
+REQUIREMENTS
+1. Make the task safe, self-contained, solvable offline from supplied evidence, and appropriate for an educational lab. Do not require attacking real websites, accounts, networks, or services.
+2. Provide a short challenge name, learner-facing scenario, clear objective, and exactly what to submit.
+3. Produce a unique example flag in the specified format. Hide that flag and the solution from the student-facing text and evidence unless revealing it through investigation is the intended mechanism.
+4. Provide two graduated hints: first a conceptual nudge, second a more specific method. Suggest whether hints cost points.
+5. Create every required artifact in full, with exact filenames and UTF-8 contents (for example, an .eml, .log, .txt, .csv, .py, or simple web page). Use realistic but fictitious data.
+6. Provide the precise CTFd admin-panel entry fields: Name, Category, Value, Description, Type (Standard), Flag (static unless otherwise justified), Hints, and Files.
+7. Separately provide an instructor-only solution with the expected reasoning and a verification checklist. Do not expose the instructor solution in files distributed to learners.
+8. Provide an optional ctfcli-compatible challenge.yml and proposed directory tree. Distinguish this from manual CTFd creation, and note that ctfcli syntax/import behavior must be checked against the version installed.
+9. Explain how to copy only the generated student artifacts into a challenge folder, attach them in CTFd&#x27;s admin interface, and test with a non-admin account in a private browser window. Do not suggest copying generated files into running Docker containers as the default deployment method.
+10. Include accessibility notes (plain text alternatives, readable naming), a one-minute debrief question, and a formative assessment idea based on common incorrect submissions.
+
+OUTPUT FORMAT
+A. Learning outcome and design rationale
+B. Student-facing challenge (ready to paste into CTFd)
+C. Student artifact files (each in a separate labeled code block)
+D. CTFd configuration table
+E. Two hints
+F. Instructor-only flag, complete solution, and test checklist
+G. Optional ctfcli folder layout and challenge.yml
+H. Classroom facilitation and formative assessment
+
+Before finalizing, solve the challenge yourself against the exact artifacts you produced, confirm that the flag is unambiguous, and check every filename and instruction for consistency. Ask for missing critical details only if no reasonable educational default is possible.</pre></div><p><strong>Teaching note:</strong> Generate and review challenge files locally, then upload the student-facing artifacts through the CTFd admin panel. Do not publish instructor-only solutions or original flags in a graded student repository. Verify that the challenge works before class.</p></main><script>document.getElementById('copy-prompt').addEventListener('click',async()=>{const text=document.getElementById('prompt-content').textContent;const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText(text);status.textContent='Prompt copied.'}catch(e){status.textContent='Select the prompt text and copy manually.'}})</script></body></html>
